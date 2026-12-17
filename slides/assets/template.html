@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Judul deck] · OSIS [Nama kabinet]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* =====================================================================
+   TEMPLATE SLIDE OSIS (netral kabinet)
+   Kanvas 1920x1080, diskalakan utuh ke layar.
+   Blok "1. TOKEN" diganti isi presets/<kabinet>/tokens.css.
+   Nilai di bawah ini adalah preset VND 2026/2027.
+   ===================================================================== */
+
+/* === 1. TOKEN (PRESET KABINET: salin dari presets/<kabinet>/tokens.css) === */
+:root{
+  --bg:#ffffff;          /* latar slide */
+  --panel:#f3f2ef;       /* kotak catatan, slot foto */
+  --line:#e2e0db;        /* garis tipis */
+  --ink:#15171c;         /* judul, teks utama */
+  --text:#3d4047;        /* teks isi */
+  --muted:#676a71;       /* label kecil, keterangan */
+  --accent:#e0701a;      /* warna aksen kabinet */
+  --accent-soft:#fbeadc; /* tint oranye */
+  --on-accent:#ffffff;   /* teks di atas oranye */
+
+  --font:"Plus Jakarta Sans",Arial,sans-serif;
+  --mx:120px;            /* margin kiri kanan */
+  --hd-top:90px;         /* jarak header dari atas */
+  --body-top:294px;      /* awal area isi */
+  --body-bottom:144px;   /* batas bawah area isi */
+  --ft-bottom:54px;      /* jarak footer dari bawah */
+  --side:600px;          /* lebar panel oranye sampul/penutup */
+  --stage-bg:#1d1e21;    /* warna di luar kanvas saat presentasi */
+}
+
+/* === 2. PANGGUNG TETAP 16:9 === */
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);
+  font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"lnum" 1;
+  visibility:hidden;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.slide.active{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+.pager{position:fixed;right:20px;bottom:14px;z-index:10;font:500 13px var(--font);color:#9a9ca1;opacity:.0;transition:opacity .3s}
+body:hover .pager{opacity:1}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+
+/* === 3. HEADER, ISI, FOOTER (dipakai semua slide isi) === */
+.hd{position:absolute;left:var(--mx);right:var(--mx);top:var(--hd-top)}
+.label{font-size:22px;font-weight:600;color:var(--accent);line-height:1.3}
+.hd h2{margin-top:14px;font-size:60px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.body{position:absolute;left:var(--mx);right:var(--mx);top:var(--body-top);bottom:var(--body-bottom)}
+.ft{position:absolute;left:var(--mx);right:var(--mx);bottom:var(--ft-bottom);display:flex;justify-content:space-between;align-items:center;
+  padding-top:20px;border-top:1px solid var(--line);font-size:20px;color:var(--muted)}
+.ft b{font-weight:600;color:var(--ink)}
+p{font-size:28px;line-height:1.55;color:var(--text)}
+.fig{font-weight:700;color:var(--accent);letter-spacing:-.03em;line-height:1}
+
+/* === 4. KOMPONEN === */
+/* 4a. Tanda status: .st (terlaksana), .st.part (sebagian), .st.no (belum), .st.plan (rencana) */
+.st{display:inline-flex;align-items:center;gap:14px;font-size:24px;font-weight:600;color:var(--ink);white-space:nowrap}
+.st i{width:20px;height:20px;border-radius:50%;border:3px solid var(--accent);background:var(--accent);flex:none}
+.st.part i{background:linear-gradient(90deg,var(--accent) 50%,transparent 50%)}
+.st.no i{background:transparent}
+.st.plan i{border-color:var(--muted);background:transparent;border-style:dashed}
+
+/* 4b. Slot foto: tambah .has bila ada <img> */
+.ph{background:var(--panel);position:relative;display:flex;align-items:flex-end}
+.ph span{display:block;position:relative;padding:22px 26px;font-size:21px;line-height:1.4;color:var(--muted)}
+.ph span b{display:block;font-weight:600;color:var(--ink)}
+.ph::before{content:"";position:absolute;left:50%;top:44%;width:66px;height:50px;margin:-25px 0 0 -33px;border:3px solid #c9c6bf;border-radius:9px}
+.ph::after{content:"";position:absolute;left:50%;top:44%;width:21px;height:21px;margin:-10px 0 0 -10px;border:3px solid #c9c6bf;border-radius:50%}
+.ph.has{overflow:hidden}
+.ph.has::before,.ph.has::after{display:none}
+.ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.ph.has span{background:#fff;padding:16px 24px}
+
+/* 4c. Daftar kunci-nilai */
+.kv{margin-top:30px;border-top:1px solid var(--line)}
+.kv div{display:grid;grid-template-columns:225px 1fr;gap:30px;padding:16px 0;border-bottom:1px solid var(--line)}
+.kv dt{font-size:22px;font-weight:600}
+.kv dd{font-size:24px;line-height:1.5;color:var(--text)}
+
+/* 4d. Kotak catatan */
+.note{background:var(--panel);padding:30px 39px;display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:baseline}
+.note b{font-size:22px;font-weight:600}
+.note p{font-size:24px;line-height:1.5}
+
+/* 4e. Panel oranye dan logo (sampul, penutup, pembatas) */
+.side{position:absolute;top:0;bottom:0;width:var(--side);background:var(--accent);color:var(--on-accent)}
+.logo{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-195px 0 0 -150px;border-radius:50%;background:rgba(255,255,255,.16)}
+.logo img{display:block;width:300px;height:300px;object-fit:contain}
+
+/* === 5. TIPE SLIDE === */
+/* 5.1 Sampul  (format/01-sampul.md) */
+.cover .copy{position:absolute;left:var(--mx);top:108px;height:876px;width:1050px;display:flex;flex-direction:column}
+.cover .org{font-size:24px;font-weight:600;line-height:1.5}
+.cover .org span{display:block;font-weight:400;color:var(--muted)}
+.cover h1{margin-top:108px;font-size:84px;line-height:1.08;font-weight:700;letter-spacing:-.025em}
+.cover .sub{margin-top:42px;font-size:33px;line-height:1.45;color:var(--text)}
+.cover .sub b{font-weight:600;color:var(--ink)}
+.cover .meta{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:36px;border-top:1px solid var(--line);padding-top:27px}
+.cover .meta dt{font-size:20px;color:var(--muted)}
+.cover .meta dd{font-size:23px;line-height:1.45;font-weight:500;margin-top:6px}
+.cover .side{right:0}
+.cover .side .yr{position:absolute;left:72px;right:72px;bottom:96px;font-size:23px;line-height:1.5}
+.cover .side .yr b{display:block;font-size:51px;font-weight:700;letter-spacing:-.02em}
+
+/* 5.2 Ikhtisar  (format/02-ikhtisar.md) */
+.ov .lead{color:var(--ink);font-size:66px;line-height:1.16;font-weight:700;letter-spacing:-.02em;max-width:1350px}
+.ov .lead em{font-style:normal;color:var(--muted)}
+.ov .facts{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:60px}
+.ov .facts li{border-top:3px solid var(--ink);padding-top:30px}
+.ov .facts .fig{font-size:126px}
+.ov .facts .fig.w{font-size:84px;line-height:126px}
+.ov .facts p{margin-top:21px;font-size:25px;line-height:1.5}
+
+/* 5.3 Latar belakang + linimasa  (format/03-latar-linimasa.md) */
+.ctx .grid{display:grid;grid-template-columns:660px 1fr;gap:120px;height:100%}
+.ctx .role h3{font-size:36px;line-height:1.3;font-weight:700;margin-bottom:21px}
+.ctx .role p+p{margin-top:24px}
+.tl li{position:relative;padding:0 0 60px 66px}
+.tl li::before{content:"";position:absolute;left:0;top:10px;width:21px;height:21px;border-radius:50%;background:var(--accent)}
+.tl li::after{content:"";position:absolute;left:10px;top:39px;bottom:3px;width:3px;background:var(--line)}
+.tl li:last-child{padding-bottom:0}
+.tl li:last-child::after{display:none}
+.tl .d{font-size:22px;font-weight:600;color:var(--accent)}
+.tl h3{font-size:39px;font-weight:700;margin-top:6px;letter-spacing:-.01em}
+.tl p{font-size:27px;margin-top:6px}
+
+/* 5.4 Tabel rekap dan susunan acara  (format/04-tabel.md) */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:22px;font-weight:600;color:var(--muted);padding:0 36px 21px 0;border-bottom:3px solid var(--ink)}
+.tbl td{vertical-align:top;padding:48px 42px 48px 0;border-bottom:1px solid var(--line);font-size:28px;line-height:1.5;color:var(--text)}
+.tbl td.n{font-size:42px;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.2}
+.tbl .st{display:flex;margin-top:6px;font-size:26px}
+.tbl th:last-child,.tbl td:last-child{padding-right:0}
+.tbl.compact td{padding:26px 42px 26px 0}
+.tbl.compact td.n{font-size:30px}
+.tbl td.t{font-weight:600;color:var(--accent);white-space:nowrap}
+
+/* 5.5 Detail program, .flip = foto kanan  (format/05-detail-program.md) */
+.pg .grid{display:grid;grid-template-columns:630px 1fr;gap:96px;height:100%}
+.pg.flip .grid{grid-template-columns:1fr 630px}
+.pg .ph{height:100%}
+.pg .st{margin-bottom:27px}
+.pg .desc{font-size:30px;line-height:1.55;color:var(--ink)}
+.pg .hdline{display:flex;align-items:baseline;gap:24px;margin-bottom:18px}
+.pg .hdline .fig{font-size:96px}
+.pg .hdline p{font-size:30px;line-height:1.3;color:var(--ink);font-weight:600}
+
+/* 5.6 Evaluasi dua kolom  (format/06-evaluasi.md) */
+.ev .cols{display:grid;grid-template-columns:1fr 1fr;gap:96px}
+.ev h3{font-size:36px;font-weight:700;padding-bottom:21px;border-bottom:3px solid var(--ink)}
+.ev h3.alt{border-color:var(--accent)}
+.ev li{padding:27px 0;border-bottom:1px solid var(--line);font-size:28px;line-height:1.5;color:var(--text)}
+.ev .note{position:absolute;left:0;right:0;bottom:0}
+
+/* 5.7 Daftar bernomor  (format/07-daftar-bernomor.md) */
+.fu ol{display:grid;grid-template-columns:1fr 1fr;column-gap:96px}
+.fu li{display:grid;grid-template-columns:72px 1fr;padding:51px 0 60px;border-top:1px solid var(--line)}
+.fu li:nth-child(-n+2){border-top:3px solid var(--ink)}
+.fu .k{font-size:36px;font-weight:700;color:var(--accent);line-height:1.3}
+.fu h3{font-size:37px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.fu p{font-size:27px;margin-top:15px}
+
+/* 5.8 Galeri, .gal.three = 3 foto  (format/08-galeri.md) */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.gal.three{grid-template-columns:repeat(3,1fr)}
+.gal figure .ph{height:510px}
+.gal figcaption{margin-top:21px;font-size:24px;font-weight:600;line-height:1.35}
+.gal figcaption span{display:block;font-weight:400;font-size:22px;color:var(--muted);margin-top:6px}
+
+/* 5.9 Penutup  (format/09-penutup.md) */
+.cl .side{left:0}
+.cl .logo{margin-top:-150px}
+.cl .copy{position:absolute;left:720px;right:var(--mx);top:180px;bottom:96px}
+.cl h2{margin-top:21px;font-size:96px;line-height:1.05;font-weight:700;letter-spacing:-.025em}
+.cl p{margin-top:36px;max-width:930px;font-size:30px}
+.cl .team{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;border-top:1px solid var(--line);padding-top:27px}
+.cl .team dt{font-size:20px;color:var(--muted)}
+.cl .team dd{font-size:23px;line-height:1.45;font-weight:600;margin-top:6px}
+.cl .team dd span{display:block;font-weight:400;color:var(--muted)}
+
+/* 5.10 Pembatas bagian  (format/10-pembatas.md) */
+.dv{background:var(--accent);color:var(--on-accent)}
+.dv .num{position:absolute;left:var(--mx);top:var(--hd-top);font-size:22px;font-weight:600}
+.dv h2{position:absolute;left:var(--mx);right:var(--mx);bottom:200px;font-size:110px;line-height:1.05;font-weight:700;letter-spacing:-.03em}
+.dv p{position:absolute;left:var(--mx);bottom:120px;font-size:30px;color:var(--on-accent);opacity:.9}
+
+/* 5.11 Pernyataan  (format/11-pernyataan.md) */
+.qt .big{position:absolute;left:var(--mx);right:360px;top:300px;font-size:72px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.qt .big em{font-style:normal;color:var(--accent)}
+.qt .src{position:absolute;left:var(--mx);bottom:var(--body-bottom);font-size:24px;color:var(--muted)}
+.qt .bar{position:absolute;left:var(--mx);top:240px;width:96px;height:6px;background:var(--accent)}
+
+/* 5.12 Teks dan poin  (format/12-teks-poin.md) */
+.tx .grid{display:grid;grid-template-columns:1fr 1fr;gap:120px;height:100%}
+.tx .grid > div > p + p{margin-top:24px}
+.tx ul li{position:relative;padding:24px 0 24px 42px;border-bottom:1px solid var(--line);font-size:28px;line-height:1.5;color:var(--text)}
+.tx ul li:first-child{border-top:3px solid var(--ink)}
+.tx ul li::before{content:"";position:absolute;left:0;top:41px;width:14px;height:14px;background:var(--accent)}
+
+/* 5.13 Rencana anggaran  (format/13-anggaran.md) */
+.ag .tbl td{padding:24px 42px 24px 0}
+.ag .tbl td.r,.ag .tbl th.r{text-align:right;padding-right:0;white-space:nowrap}
+.ag .tbl tr.tot td{border-bottom:none;border-top:3px solid var(--ink);font-weight:700;color:var(--ink);font-size:32px}
+.ag .note{position:absolute;left:0;right:0;bottom:0}
+
+/* === 6. CETAK / EKSPOR PDF: satu slide per halaman === */
+@page{size:1920px 1080px;margin:0}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important}
+  .slide{position:relative;visibility:visible!important;opacity:1!important;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .pager{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="stage">
+
+<!-- ============ 1. SAMPUL ============ -->
+<section class="slide cover">
+  <div class="copy">
+    <div class="org">OSIS [Nama kabinet]<span>SMK Diponegoro 1 Jakarta</span></div>
+    <h1>[Judul deck, misal Laporan Pertanggungjawaban Triwulan I]</h1>
+    <div class="sub"><b>Seksi Bidang [n]</b><br>[Nama sekbid]</div>
+    <dl class="meta">
+      <div><dt>Periode laporan</dt><dd>[Bulan sampai bulan tahun]</dd></div>
+      <div><dt>Disusun oleh</dt><dd>Pengurus Sekbid [n]</dd></div>
+    </dl>
+  </div>
+  <div class="side">
+    <div class="logo"><!-- <img src="img/logo-osis.png" alt="Logo OSIS [Nama kabinet]"> --></div>
+    <div class="yr"><b>[Tahun ajaran]</b>Masa bakti tahun ajaran</div>
+  </div>
+</section>
+
+<!-- ============ 2. IKHTISAR ============ -->
+<section class="slide ov">
+  <header class="hd"><div class="label">Ikhtisar</div><h2>[Judul ringkas capaian]</h2></header>
+  <div class="body">
+    <p class="lead">[Kalimat utama tentang hasil.] <em>[Lanjutan yang lebih pelan.]</em></p>
+    <ul class="facts">
+      <li><div class="fig">[0]</div><p>[Keterangan angka pertama]</p></li>
+      <li><div class="fig">[0]</div><p>[Keterangan angka kedua]</p></li>
+      <li><div class="fig w">[Teks pendek]</div><p>[Keterangan]</p></li>
+    </ul>
+  </div>
+  <footer class="ft"><span><b>[Jenis deck]</b> · [Nama sekbid atau kegiatan]</span><span>2 / 13</span></footer>
+</section>
+
+<!-- ============ 3. LATAR BELAKANG + LINIMASA ============ -->
+<section class="slide ctx">
+  <header class="hd"><div class="label">Latar belakang</div><h2>[Judul]</h2></header>
+  <div class="body"><div class="grid">
+    <div class="role">
+      <h3>[Nama bidang atau kegiatan]</h3>
+      <p>[Paragraf peran atau latar belakang, dua sampai tiga kalimat.]</p>
+      <p>[Paragraf kedua bila perlu.]</p>
+    </div>
+    <ol class="tl">
+      <li><div class="d">[Tanggal]</div><h3>[Peristiwa]</h3><p>[Satu kalimat]</p></li>
+      <li><div class="d">[Tanggal]</div><h3>[Peristiwa]</h3><p>[Satu kalimat]</p></li>
+      <li><div class="d">[Tanggal]</div><h3>[Peristiwa]</h3><p>[Satu kalimat]</p></li>
+    </ol>
+  </div></div>
+  <footer class="ft"><span><b>[Jenis deck]</b> · [Nama sekbid atau kegiatan]</span><span>3 / 13</span></footer>
+</section>
+
+<!-- ============ 4. TABEL REKAP ============ -->
+<section class="slide rk">
+  <header class="hd"><div class="label">Realisasi program kerja</div><h2>Rekapitulasi [periode]</h2></header>
+  <div class="body">
+    <table class="tbl">
+      <colgroup><col style="width:330px"><col style="width:330px"><col style="width:345px"><col></colgroup>
+      <thead><tr><th>Program kerja</th><th>Target waktu</th><th>Status</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td class="n">[Program A]</td><td>[Target]</td><td><span class="st"><i></i>Terlaksana</span></td><td>[Keterangan singkat]</td></tr>
+        <tr><td class="n">[Program B]</td><td>[Target]</td><td><span class="st part"><i></i>Terlaksana sebagian</span></td><td>[Keterangan singkat]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer class="ft"><span><b>[Jenis deck]</b> · [Nama sekbid atau kegiatan]</span><span>4 / 13</span></footer>
+</section>
+
+<!-- ============ 5. DETAIL PROGRAM (foto kiri) ============ -->
+<section class="slide pg">
+  <header class="hd"><div class="label">Program kerja 1</div><h2>[Nama program]</h2></header>
+  <div class="body"><div class="grid">
+    <div class="ph"><!-- tambah class has dan <img src="img/05-nama.jpg" alt="..."> --><span><b>Foto dokumentasi</b>[Kegiatan, tanggal]</span></div>
+    <div>
+      <span class="st"><i></i>Terlaksana</span>
+      <p class="desc">[Satu sampai dua kalimat tentang program.]</p>
+      <dl class="kv">
+        <div><dt>Waktu</dt><dd>[Waktu pelaksanaan]</dd></div>
+        <div><dt>Anggaran</dt><dd>[Tidak menggunakan dana / total rencana]</dd></div>
+        <div><dt>Kendala</dt><dd>[Kendala utama]</dd></div>
+        <div><dt>Solusi</dt><dd>[Solusi yang dilakukan]</dd></div>
+      </dl>
+    </div>
+  </div></div>
+  <footer class="ft"><span><b>[Jenis deck]</b> · [Nama sekbid atau kegiatan]</span><span>5 / 13</span></footer>
+</section>
+
+<!-- ============ 6. DETAIL PROGRAM (foto kanan, dengan angka) ============ -->
+<section class="slide pg flip">
+  <header class="hd"><div class="label">Program kerja 2</div><h2>[Nama program]</h2></header>
+  <div class="body"><div class="grid">
+    <div>
+      <span class="st part"><i></i>Terlaksana sebagian</span>
+      <div class="hdline"><div class="fig">[0]</div><p>[satuan, misal episode terlaksana]</p></div>
+      <p class="desc">[Satu kalimat tentang program.]</p>
+      <dl class="kv">
+        <div><dt>Waktu dan tempat</dt><dd>[...]</dd></div>
+        <div><dt>Anggaran</dt><dd>[...]</dd></div>
+        <div><dt>Kendala</dt><dd>[...]</dd></div>
+      </dl>
+    </div>
+    <div class="ph"><span><b>Foto dokumentasi</b>[Kegiatan, tanggal]</span></div>
+  </div></div>
+  <footer class="ft"><span><b>[Jenis deck]</b> · [Nama sekbid atau kegiatan]</span><span>6 / 13</span></footer>
+</section>
+
+<!-- ============ 7. PEMBATAS BAGIAN ============ -->
+<section class="slide dv">
+  <div class="num">Bagian 2</div>
+  <h2>[Judul bagian]</h2>
+  <p>[Satu kalimat pengantar, boleh dihapus]</p>
+</section>
+
+<!-- ============ 8. TEKS DAN POIN ============ -->
+<section class="slide tx">
+  <header class="hd"><div class="label">Pendahuluan</div><h2>[Judul]</h2></header>
+  <div class="body"><div class="grid">
+    <div>
+      <p>[Paragraf penjelasan, maksimal empat kalimat.]</p>
+      <p>[Paragraf kedua bila perlu.]</p>
+    </div>
+    <ul>
+      <li>[Poin pertama]</li>
+      <li>[Poin kedua]</li>
+      <li>[Poin ketiga]</li>
+    </ul>
+  </div></div>
+  <footer class="ft"><span><b>[Jenis deck]</b> · [Nama sekbid atau kegiatan]</span><span>8 / 13</span></footer>
+</section>
+
+<!-- ============ 9. PERNYATAAN ============ -->
+<section class="slide qt">
+  <div class="bar"></div>
+  <p class="big">[Satu kalimat inti yang ingin diingat, dengan <em>kata kunci</em> berwarna.]</p>
+  <div class="src">[Sumber atau konteks, boleh dihapus]</div>
+</section>
+
+<!-- ============ 10. EVALUASI ============ -->
+<section class="slide ev">
+  <header class="hd"><div class="label">Evaluasi</div><h2>Yang sudah berjalan dan yang perlu diperhatikan</h2></header>
+  <div class="body">
+    <div class="cols">
+      <div><h3>Sudah berjalan</h3><ul><li>[Poin]</li><li>[Poin]</li><li>[Poin]</li></ul></div>
+      <div><h3 class="alt">Perlu diperhatikan</h3><ul><li>[Poin]</li><li>[Poin]</li><li>[Poin]</li></ul></div>
+    </div>
+    <div class="note"><b>[Judul catatan]</b><p>[Catatan tambahan, satu sampai dua kalimat. Hapus kotak ini bila tidak perlu.]</p></div>
+  </div>
+  <footer class="ft"><span><b>[Jenis deck]</b> · [Nama sekbid atau kegiatan]</span><span>10 / 13</span></footer>
+</section>
+
+<!-- ============ 11. DAFTAR BERNOMOR ============ -->
+<section class="slide fu">
+  <header class="hd"><div class="label">Rencana tindak lanjut</div><h2>[Judul]</h2></header>
+  <div class="body">
+    <ol>
+      <li><span class="k">1</span><div><h3>[Langkah]</h3><p>[Penjelasan singkat]</p></div></li>
+      <li><span class="k">2</span><div><h3>[Langkah]</h3><p>[Penjelasan singkat]</p></div></li>
+      <li><span class="k">3</span><div><h3>[Langkah]</h3><p>[Penjelasan singkat]</p></div></li>
+      <li><span class="k">4</span><div><h3>[Langkah]</h3><p>[Penjelasan singkat]</p></div></li>
+    </ol>
+  </div>
+  <footer class="ft"><span><b>[Jenis deck]</b> · [Nama sekbid atau kegiatan]</span><span>11 / 13</span></footer>
+</section>
+
+<!-- ============ 12. GALERI DOKUMENTASI ============ -->
+<section class="slide dk">
+  <header class="hd"><div class="label">Lampiran</div><h2>Dokumentasi kegiatan</h2></header>
+  <div class="body">
+    <div class="gal">
+      <figure><div class="ph"></div><figcaption>[Kegiatan]<span>[Tanggal]</span></figcaption></figure>
+      <figure><div class="ph"></div><figcaption>[Kegiatan]<span>[Tanggal]</span></figcaption></figure>
+      <figure><div class="ph"></div><figcaption>[Kegiatan]<span>[Tanggal]</span></figcaption></figure>
+      <figure><div class="ph"></div><figcaption>[Kegiatan]<span>[Tanggal]</span></figcaption></figure>
+    </div>
+  </div>
+  <footer class="ft"><span><b>[Jenis deck]</b> · [Nama sekbid atau kegiatan]</span><span>12 / 13</span></footer>
+</section>
+
+<!-- ============ 13. PENUTUP ============ -->
+<section class="slide cl">
+  <div class="side"><div class="logo"><!-- <img src="img/logo-osis.png" alt="Logo OSIS [Nama kabinet]"> --></div></div>
+  <div class="copy">
+    <div class="label">Penutup</div>
+    <h2>Terima kasih</h2>
+    <p>[Kalimat penutup, misal harapan atas kritik, saran, dan bimbingan dari Pembina OSIS serta pihak sekolah.]</p>
+    <dl class="team">
+      <div><dt>[Jabatan]</dt><dd>[Nama]<span>[Kelas]</span></dd></div>
+      <div><dt>[Jabatan]</dt><dd>[Nama]<span>[Kelas]</span></dd></div>
+      <div><dt>[Jabatan]</dt><dd>[Nama]<span>[Kelas]</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Contoh tipe tambahan untuk proposal (salin ke atas bila dipakai):
+
+<section class="slide ag">
+  <header class="hd"><div class="label">Rencana anggaran</div><h2>Perkiraan biaya kegiatan</h2></header>
+  <div class="body">
+    <table class="tbl compact">
+      <colgroup><col style="width:600px"><col><col style="width:360px"></colgroup>
+      <thead><tr><th>Pos</th><th>Keterangan</th><th class="r">Jumlah</th></tr></thead>
+      <tbody>
+        <tr><td class="n">[Pos]</td><td>[Rincian singkat]</td><td class="r">Rp[0]</td></tr>
+        <tr class="tot"><td>Total</td><td></td><td class="r">Rp[0]</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>Sumber dana</b><p>[Sumber dana yang diajukan]</p></div>
+  </div>
+  <footer class="ft"><span><b>Proposal</b> · [Nama kegiatan]</span><span>n / N</span></footer>
+</section>
+
+<section class="slide rk">
+  <header class="hd"><div class="label">Susunan acara</div><h2>[Hari, tanggal]</h2></header>
+  <div class="body">
+    <table class="tbl compact">
+      <colgroup><col style="width:300px"><col><col style="width:420px"></colgroup>
+      <thead><tr><th>Waktu</th><th>Kegiatan</th><th>Penanggung jawab</th></tr></thead>
+      <tbody>
+        <tr><td class="t">07.30 sampai 08.00</td><td>[Kegiatan]</td><td>[Seksi atau sekbid]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer class="ft"><span><b>Proposal</b> · [Nama kegiatan]</span><span>n / N</span></footer>
+</section>
+-->
+
+</main>
+</div>
+<div class="pager" id="pager"></div>
+
+<script>
+/* === KONTROL PRESENTASI ===
+   Panah kanan/kiri, spasi, PageUp/PageDown, Home/End, geser layar sentuh,
+   roda mouse, F untuk layar penuh. Alamat #5 membuka slide ke-5. */
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var pager=document.getElementById('pager');
+  var cur=0, lock=false;
+  function fit(){
+    var s=Math.min(innerWidth/1920, innerHeight/1080);
+    stage.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')';
+  }
+  function go(i){
+    cur=Math.max(0,Math.min(i,slides.length-1));
+    slides.forEach(function(el,k){el.classList.toggle('active',k===cur)});
+    pager.textContent=(cur+1)+' / '+slides.length;
+    history.replaceState(null,'','#'+(cur+1));
+  }
+  addEventListener('resize',fit);
+  addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();go(cur+1)}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();go(cur-1)}
+    else if(e.key==='Home')go(0);
+    else if(e.key==='End')go(slides.length-1);
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  });
+  addEventListener('wheel',function(e){
+    if(lock||Math.abs(e.deltaY)<20)return; lock=true; setTimeout(function(){lock=false},500);
+    go(cur+(e.deltaY>0?1:-1));
+  },{passive:true});
+  var x0=null;
+  addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){
+    if(x0===null)return; var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));
+  });
+  fit(); go((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>

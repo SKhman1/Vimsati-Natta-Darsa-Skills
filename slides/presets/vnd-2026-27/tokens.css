@@ -1,0 +1,22 @@
+/* Preset kabinet Vimsati Natta Darsa (VND), OSIS SMK Diponegoro 1 Jakarta, 2026/2027.
+   Tempel isi blok :root ini ke bagian "1. TOKEN" di assets/template.html. */
+:root{
+  --bg:#ffffff;          /* latar slide */
+  --panel:#f3f2ef;       /* kotak catatan, slot foto */
+  --line:#e2e0db;        /* garis tipis */
+  --ink:#15171c;         /* judul, teks utama */
+  --text:#3d4047;        /* teks isi */
+  --muted:#676a71;       /* label kecil, keterangan */
+  --accent:#e0701a;      /* oranye VND untuk slide */
+  --accent-soft:#fbeadc; /* tint oranye */
+  --on-accent:#ffffff;   /* teks di atas oranye */
+
+  --font:"Plus Jakarta Sans",Arial,sans-serif;
+  --mx:120px;
+  --hd-top:90px;
+  --body-top:294px;
+  --body-bottom:144px;
+  --ft-bottom:54px;
+  --side:600px;
+  --stage-bg:#1d1e21;
+}
