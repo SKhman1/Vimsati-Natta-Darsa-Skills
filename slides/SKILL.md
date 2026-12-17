@@ -17,7 +17,7 @@ Kalau kamu **tidak** bisa membuat file atau menjalankan kode di percakapan ini, 
 
 Kalau kamu bisa, lanjut ke Kontrak keluaran.
 
-## Kontrak keluaran (wajib, baca sebelum apa pun)
+## Kontrak keluaran (wajib, baca sebelum membuat slide)
 
 Hasil yang tidak memenuhi enam syarat ini dianggap gagal, sebagus apa pun tampilannya.
 
