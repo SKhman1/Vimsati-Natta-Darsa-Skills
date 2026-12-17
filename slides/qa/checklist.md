@@ -13,6 +13,13 @@ Periksa dengan **melihat setiap slide** di browser (atau render ke gambar), buka
 - [ ] Emoji, gradasi, bayangan, gambar latar, warna di luar token preset.
 - [ ] Tanda pisah panjang (— atau –) di mana pun.
 - [ ] Nomor halaman di footer salah atau tidak urut.
+- [ ] Tanggal, jam, tempat, link, biaya, nama orang, nomor kontak, nama sekbid atau aturan lomba yang tidak ada di bahan user, padahal seharusnya `[isi: ...]`.
+- [ ] Sampul tanpa panel oranye di kanan, atau penutup tanpa panel oranye di kiri.
+- [ ] Ada `<script src>`, `<link>` selain Google Fonts huruf preset, ikon font, atau `<img>` yang mengambil gambar dari internet (`http`).
+- [ ] Blok `<style>` template diringkas atau ditulis ulang, atau ada class baru di luar template.
+- [ ] Teks kerja yang tampil: "stub", "dummy", "lorem", "placeholder", "contoh".
+- [ ] Slide di luar jumlah yang diminta user, termasuk slide sumber gambar.
+- [ ] Slide yang meminta NIS, nomor induk atau nomor HP siswa.
 
 ## P1: perbaiki sebelum diserahkan
 
@@ -35,5 +42,7 @@ Periksa dengan **melihat setiap slide** di browser (atau render ke gambar), buka
 2. Ubah ukuran jendela ke kecil dan besar. Kanvas harus mengecil utuh tanpa isi bergeser.
 3. Tekan Ctrl+P: pratinjau cetak harus satu slide per halaman.
 4. Bila bisa menjalankan perintah, cari tanda pisah panjang: `grep -nP '[\x{2013}\x{2014}]' deck.html` harus kosong.
+5. Bila bisa menjalankan perintah, cek sumber luar: `grep -nE '<script src|<link[^>]+stylesheet|<img[^>]+src="http' deck.html` hanya boleh menampilkan baris Google Fonts.
+6. Bila bisa menjalankan perintah, cek teks kerja: `grep -niE 'stub|dummy|lorem|placeholder' deck.html` harus kosong.
 
 Kalau satu slide kelebihan isi, perbaiki dengan urutan ini: rapatkan jarak (sedikit kelebihan), ringkas kalimat (sedang), pecah jadi dua slide (banyak). Jangan mengecilkan huruf di bawah ukuran pada `format/README.md`.

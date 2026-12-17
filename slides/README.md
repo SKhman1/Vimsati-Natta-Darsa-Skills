@@ -2,7 +2,7 @@
 
 ![Pratinjau tipe slide](assets/preview.png)
 
-Skill AI untuk membuat slide presentasi OSIS SMK Diponegoro 1 Jakarta dengan gaya yang seragam: LPJ, proposal kegiatan, paparan program kerja, dan rapat. Hasilnya satu file HTML 16:9 yang bisa dipresentasikan di browser dan diekspor ke PDF.
+Skill AI untuk membuat slide presentasi OSIS SMK Diponegoro 1 Jakarta dengan gaya yang seragam: LPJ, proposal kegiatan, paparan program kerja, pengumuman, dan rapat. Hasilnya satu file HTML 16:9 yang bisa dipresentasikan di browser dan diekspor ke PDF.
 
 ## Cara pakai
 
@@ -11,6 +11,19 @@ Pasang folder ini sebagai skill di asisten AI (misal salin ke `~/.claude/skills/
 - "Buatkan slide LPJ Triwulan I Sekbid 4 dari dokumen ini."
 - "Bikin presentasi proposal class meeting, dipresentasikan ke pembina."
 - "Rapikan PPT ini ke gaya OSIS."
+
+### Pakai di AI lain (ChatGPT, Gemini, Kimi, Qwen, Doubao/Dola)
+
+Kebanyakan AI chat tidak bisa membaca folder skill. Tempel isinya ke chat biasa, jangan mode Canvas atau Slides:
+
+1. `SKILL.md` dan resep yang cocok dari `recipes/`.
+2. Isi lengkap `assets/template.html`.
+3. Untuk Gemini, Doubao/Dola, atau AI lain yang sering melenceng: tempel juga [`khusus/gemini-dola.md`](khusus/gemini-dola.md) paling awal.
+4. Tulis permintaan, misalnya "Pakai aturan dan template di atas. Bikin slide pengumuman Class Meeting, 6 slide."
+
+Kalau tanggal, tempat, link atau nama tidak kamu berikan, deck akan berisi penanda `[isi: ...]`. Itu disengaja: isi sendiri sebelum disebar.
+
+Hasil uji di empat AI (Desember 2026): ChatGPT paling patuh, Kimi rapi tapi sempat mengarang tanggal, Qwen sempat membuang CSS panel oranye, Gemini memakai format slide bawaannya sendiri. Aturan di versi ini dibuat untuk mencegah keempat masalah itu.
 
 ## Struktur
 
@@ -27,12 +40,15 @@ osis-slides/
 ├── recipes/
 │   ├── lpj.md               urutan slide LPJ
 │   ├── proposal.md          urutan slide proposal
-│   └── presentasi-program.md
+│   ├── presentasi-program.md
+│   └── pengumuman.md        pengumuman acara, lomba, class meeting
 ├── format/
 │   ├── README.md            kanvas, skala huruf, komponen, larangan, irama
 │   └── 01-sampul.md ... 13-anggaran.md   satu file per tipe slide
 ├── qa/
 │   └── checklist.md         daftar periksa sebelum diserahkan
+├── khusus/
+│   └── gemini-dola.md       aturan ringkas dan tegas untuk AI cepat
 └── assets/
     ├── template.html        template kerja berisi semua tipe slide
     └── preview.png          pratinjau semua tipe slide (preset VND)

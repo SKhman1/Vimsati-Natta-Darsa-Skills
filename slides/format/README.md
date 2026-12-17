@@ -45,6 +45,14 @@ Aturan tata letak yang berlaku untuk semua kabinet. Warna dan huruf diambil dari
 
 Gradasi, bayangan, sudut membulat pada kotak dan foto, emoji, ikon hiasan, tanda pisah panjang (— dan –), angka diawali nol di slide (01, 02), huruf kapital semua dengan jarak lebar, animasi berlebihan, warna di luar token preset, dan gambar latar. Latar seperti panel aksen, garis dan kotak abu selalu dibuat dengan CSS.
 
+Termasuk juga:
+
+- Huruf kapital semua, baik lewat CSS maupun diketik langsung ("CLASS MEETING", "ANTARKELAS").
+- Ilustrasi atau ikon yang digambar sendiri dengan CSS atau SVG, ikon font (Font Awesome, Material Icons), dan foto stok atau gambar dari internet.
+- Latar gelap atau navy, dan huruf selain huruf preset.
+- Class atau CSS baru di luar template, serta framework seperti Tailwind atau Bootstrap.
+- Nama sekbid, seksi atau jabatan yang tidak ada di preset atau bahan user.
+
 ## Irama deck
 
 - Selang-seling slide padat (tabel, detail program, evaluasi) dengan slide lega (ikhtisar, pernyataan, pembatas).
