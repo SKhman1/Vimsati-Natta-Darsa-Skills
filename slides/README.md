@@ -12,13 +12,15 @@ Pasang folder ini sebagai skill di asisten AI (misal salin ke `~/.claude/skills/
 - "Bikin presentasi proposal class meeting, dipresentasikan ke pembina."
 - "Rapikan PPT ini ke gaya OSIS."
 
-### Pakai di AI lain (ChatGPT, Gemini, Kimi, Qwen, Doubao/Dola)
+### Pakai di AI lain (ChatGPT, Claude, Kimi, Qwen)
 
-Kebanyakan AI chat tidak bisa membaca folder skill. Tempel isinya ke chat biasa, jangan mode Canvas atau Slides:
+Skill ini butuh AI yang punya **mode agentic atau tool call** (bisa membuat file atau menjalankan kode). Pakai ChatGPT, Claude, Kimi, atau Qwen dengan mode itu menyala. Kalau AI-nya tidak punya kemampuan itu, skill akan berhenti sendiri dan menyarankan pindah AI, karena hasilnya biasanya jatuh ke fitur slide bawaan yang berantakan dan cepat kena batas pemakaian saat revisi.
+
+Kalau AI-nya tidak bisa membaca folder skill, tempel isinya ke chat, jangan mode Canvas atau Slides:
 
 1. `SKILL.md` dan resep yang cocok dari `recipes/`.
 2. Isi lengkap `assets/template.html`.
-3. Untuk Gemini, Doubao/Dola, atau AI lain yang sering melenceng: tempel juga [`khusus/gemini-dola.md`](khusus/gemini-dola.md) paling awal.
+3. Untuk AI yang sering melenceng: tempel juga [`khusus/gemini-dola.md`](khusus/gemini-dola.md) paling awal.
 4. Tulis permintaan, misalnya "Pakai aturan dan template di atas. Bikin slide pengumuman Class Meeting, 6 slide."
 
 Kalau tanggal, tempat, link atau nama tidak kamu berikan, deck akan berisi penanda `[isi: ...]`. Itu disengaja: isi sendiri sebelum disebar.

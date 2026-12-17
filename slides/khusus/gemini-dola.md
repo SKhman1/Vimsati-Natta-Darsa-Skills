@@ -2,6 +2,10 @@
 
 File ini tidak menggantikan `SKILL.md`. Isinya aturan yang paling sering dilanggar, ditulis tegas. Kalau ada yang bertentangan, ikuti yang lebih ketat.
 
+## Cek kemampuan dulu
+
+Langkah 0 di `SKILL.md` berlaku penuh. Kalau di percakapan ini kamu tidak punya tool call atau mode agentic (tidak bisa membuat file atau menjalankan kode), berhenti dan jangan membuat slide. Bilang ke user dengan ramah bahwa skill ini perlu AI yang punya mode agentic atau tool call, dan sarankan pindah ke ChatGPT, Claude, Kimi, atau Qwen. Jangan menilai dari nama model, cek kemampuannya.
+
 ## Wajib
 
 1. Jawab dengan **satu file HTML**. Isinya salinan utuh `assets/template.html`, lalu teksnya diganti. Jangan memakai fitur slide bawaanmu (Canvas, Slides, presentasi otomatis).
@@ -33,9 +37,9 @@ Jawab ya atau tidak untuk setiap baris. Kalau ada satu "tidak", perbaiki dulu.
 - Apakah semua tanggal, tempat, link dan nama berasal dari user atau berbentuk `[isi: ...]`?
 - Apakah jumlah slide sesuai permintaan?
 
-## Cara memakai skill ini di Gemini atau Dola
+## Cara menempel skill ini
 
-AI ini sering tidak bisa membaca folder. Tempel tiga hal ini ke chat biasa (bukan mode Canvas atau Slides), berurutan:
+Ini hanya untuk AI yang punya mode agentic atau tool call tetapi tidak bisa membaca folder skill. Tempel tiga hal ini ke chat (bukan mode Canvas atau Slides), berurutan:
 
 1. Isi file ini.
 2. Isi `SKILL.md` dan resep yang cocok (misal `recipes/pengumuman.md`).

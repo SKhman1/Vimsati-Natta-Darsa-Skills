@@ -7,6 +7,16 @@ description: Membuat slide presentasi OSIS SMK Diponegoro 1 Jakarta dalam gaya r
 
 Skill ini membuat deck presentasi OSIS sebagai **satu file HTML 16:9** dengan gaya yang sama di semua sekbid. HTML dipakai karena huruf, latar, garis dan foto bisa diatur bebas. Konversi ke PPTX adalah langkah terpisah sesudah HTML disetujui, dan bukan bagian skill ini.
 
+## Langkah 0: cek kemampuan dulu (wajib, sebelum apa pun)
+
+Skill ini hanya untuk AI yang punya **tool call atau mode agentic**, artinya di percakapan ini kamu bisa membuat atau menyimpan file (misalnya `deck.html`) atau menjalankan kode. Jangan menilai dari nama model, karena AI sering tidak tahu dirinya model apa. Cek kemampuanmu sendiri.
+
+Kalau kamu **tidak** bisa membuat file atau menjalankan kode di percakapan ini, berhenti di sini. Jangan membuat slide, jangan memakai fitur slide bawaan, dan jangan menulis HTML panjang di chat. Balas user dengan pesan ini (boleh disesuaikan sedikit, tetap ramah):
+
+> Maaf, di mode ini aku belum bisa bikin slide OSIS dengan benar, karena aku nggak punya alat untuk membuat file atau menjalankan kode. Coba pindah ke AI yang punya mode agentic atau tool call, misalnya ChatGPT, Claude, Kimi, atau Qwen, lalu pakai skill ini di sana.
+
+Kalau kamu bisa, lanjut ke Kontrak keluaran.
+
 ## Kontrak keluaran (wajib, baca sebelum apa pun)
 
 Hasil yang tidak memenuhi enam syarat ini dianggap gagal, sebagus apa pun tampilannya.
@@ -18,7 +28,7 @@ Hasil yang tidak memenuhi enam syarat ini dianggap gagal, sebagus apa pun tampil
 5. **Tidak ada data karangan.** Lihat Prinsip 1.
 6. **Identitas OSIS ada.** Sampul memuat nama OSIS dan sekolah dari preset, panel oranye di kanan. Penutup memuat panel oranye di kiri. Setiap slide isi punya footer dan nomor halaman `n / total`.
 
-Kalau kamu AI yang cepat atau sering lupa aturan (misalnya Gemini atau Doubao/Dola), baca juga [`khusus/gemini-dola.md`](khusus/gemini-dola.md).
+Kalau kamu lolos Langkah 0 tapi termasuk AI yang cepat atau sering lupa aturan, baca juga [`khusus/gemini-dola.md`](khusus/gemini-dola.md).
 
 ## Isi folder
 
